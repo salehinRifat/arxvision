@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Linear DESIGN.md Dark Palette (Default) */
+  --primary: #5e6ad2;
+  --on-primary: #ffffff;
+  --primary-hover: #828fff;
+  --primary-focus: #5e69d1;
+
+  --ink: #f7f8f8;
+  --ink-muted: #d0d6e0;
+  --ink-subtle: #8a8f98;
+  --ink-tertiary: #62666d;
+
+  --canvas: #010102;
+  --surface-1: #0f1011;
+  --surface-2: #141516;
+  --surface-3: #18191a;
+  --surface-4: #191a1b;
+
+  --hairline: #23252a;
+  --hairline-strong: #34343a;
+  --hairline-tertiary: #3e3e44;
+
+  --inverse-canvas: #ffffff;
+  --inverse-surface-1: #f5f6f6;
+  --inverse-surface-2: #f6f7f7;
+  --inverse-ink: #000000;
+
+  --brand-secure: #7a7fad;
+  --semantic-success: #27a644;
+  --semantic-overlay: #000000;
+
+  --panel-highlight: rgba(255, 255, 255, 0.04);
+  --panel-highlight-strong: rgba(255, 255, 255, 0.05);
+  --selection-bg: rgba(94, 106, 210, 0.35);
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Linear DESIGN.md Inverse / Light Palette */
+  --primary: #5e6ad2;
+  --on-primary: #ffffff;
+  --primary-hover: #4c58c4;
+  --primary-focus: #5e69d1;
+
+  --ink: #0f1011;
+  --ink-muted: #3c4047;
+  --ink-subtle: #62666d;
+  --ink-tertiary: #8a8f98;
+
+  --canvas: #ffffff;
+  --surface-1: #f5f6f6;
+  --surface-2: #eceef1;
+  --surface-3: #e4e7ec;
+  --surface-4: #dcdfe6;
+
+  --hairline: #e4e6eb;
+  --hairline-strong: #cdd1da;
+  --hairline-tertiary: #b7bcc8;
+
+  --inverse-canvas: #010102;
+  --inverse-surface-1: #0f1011;
+  --inverse-surface-2: #141516;
+  --inverse-ink: #f7f8f8;
+
+  --brand-secure: #5e6ad2;
+  --semantic-success: #1f8a38;
+  --semantic-overlay: rgba(1, 1, 2, 0.5);
+
+  --panel-highlight: rgba(255, 255, 255, 0.7);
+  --panel-highlight-strong: rgba(255, 255, 255, 0.9);
+  --selection-bg: rgba(94, 106, 210, 0.2);
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-canvas: var(--canvas);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-hairline-tertiary: var(--hairline-tertiary);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-focus: var(--primary-focus);
+  --color-on-primary: var(--on-primary);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-success: var(--semantic-success);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-inter), "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Linear Typography Hierarchy */
+.type-display-xl {
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.0375em;
+}
+
+.type-display-lg {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+}
+
+.type-display-md {
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.type-headline {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.type-card-title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+
+.type-subhead {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.type-eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+}
+
+/* Surface ladder & hairline containers */
+.linear-panel {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 var(--panel-highlight);
+}
+
+.linear-panel-interactive {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 var(--panel-highlight);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.linear-panel-interactive:hover {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
+}
+
+.linear-showcase {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--panel-highlight-strong);
+}
+
+/* Linear Buttons (8px radius, >= 40px tap height) */
+.linear-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.linear-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.linear-btn-primary:active:not(:disabled) {
+  background: var(--primary-focus);
+}
+
+.linear-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.5);
+}
+
+.linear-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.linear-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface-1);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.linear-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
+}
+
+.linear-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.5);
+}
+
+.linear-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.linear-btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--canvas);
+  color: var(--ink-muted);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.linear-btn-tertiary:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-1);
+}
+
+.linear-btn-inverse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--inverse-canvas);
+  color: var(--inverse-ink);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: opacity 150ms ease;
+}
+
+.linear-btn-inverse:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* Linear Input (8px radius, >= 44px touch height) */
+.linear-input {
+  background: var(--surface-1);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.linear-input::placeholder {
+  color: var(--ink-tertiary);
+}
+
+.linear-input:focus {
+  outline: none;
+  border-color: var(--hairline-strong);
+  box-shadow: 0 0 0 2px rgba(94, 105, 209, 0.5);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hairline-tertiary);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--selection-bg);
+  color: var(--ink);
+}
+
+/* KaTeX styling across dark and light modes */
+.katex {
+  color: var(--ink-muted);
+  font-size: 1.04em;
+}
+
+.markdown-content .katex:not(.katex-display .katex) {
+  color: var(--ink);
+  font-size: 1.03em;
+}
+
+.markdown-content .katex-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.5rem 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface-2);
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 var(--panel-highlight);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.markdown-content .katex-display > .katex {
+  text-align: center;
+  color: var(--ink);
+}
+
+.markdown-content .katex-display .katex {
+  font-size: 1.2em;
+  font-weight: 500;
+}
+
+.katex-html {
+  white-space: nowrap;
+}
+
+.markdown-content .katex-display::-webkit-scrollbar {
+  height: 4px;
+}
+
+.markdown-content .katex-display::-webkit-scrollbar-track {
+  background: var(--surface-1);
+  border-radius: 2px;
+}
+
+.markdown-content .katex-display::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 2px;
+}
+
+.katex .mathnormal,
+.katex .mathdefault,
+.katex .mathit,
+.katex .mord,
+.katex .mbin,
+.katex .mrel,
+.katex .mopen,
+.katex .mclose,
+.katex .mpunct,
+.katex .minner {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-section-id] {
+    transition: none !important;
+  }
+}
+
+/* Lift processing pill above cookie bar on small screens */
+@media (max-width: 639px) {
+  html[data-consent-open] .processing-pill {
+    bottom: 8.5rem;
+  }
+}
