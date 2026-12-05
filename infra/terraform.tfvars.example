@@ -1,0 +1,51 @@
+# Copy to terraform.tfvars (git-ignored) and fill in the real values, or
+# export them as TF_VAR_* environment variables instead. NEVER commit real
+# values.
+
+# Postgres admin password for rabidcheese9@arxivisual-db (also the Temporal
+# app's pg-pwd secret).
+postgres_admin_password = "REPLACE_ME"
+
+# postgresql+asyncpg style connection string used by the API/worker apps.
+# NOTE: asyncpg takes ?ssl=require and crashes on libpq's ?sslmode=require
+# (only the worker's KEDA scaler secret in container_apps.tf uses sslmode).
+database_url = "postgresql://user:REPLACE_ME@arxivisual-db.postgres.database.azure.com:5432/arxiviz?ssl=require"
+
+# az cognitiveservices account keys list -n arxivisual-openai -g arxivisual-rg
+azure_openai_api_key = "REPLACE_ME"
+
+# Cloudflare R2 credentials for the arxivisual bucket.
+s3_access_key = "REPLACE_ME"
+s3_secret_key = "REPLACE_ME"
+
+# Langfuse (us.cloud.langfuse.com) project keys.
+langfuse_public_key = "pk-lf-REPLACE_ME"
+langfuse_secret_key = "sk-lf-REPLACE_ME"
+
+# az acr credential show -n ca82c08e2eadacr --query "passwords[0].value"
+acr_admin_password = "REPLACE_ME"
+
+# REQUIRED (variables.tf fails the plan when either is empty): both are set on
+# the live API, and an apply without them would silently remove Turnstile
+# verification / the keyed IP fingerprints. Left empty on purpose so a copied
+# example fails the plan until the live values are pasted in; a placeholder
+# would pass the check and overwrite the live secrets.
+turnstile_secret_key = "" # Cloudflare Turnstile secret (dashboard > Turnstile > widget > settings)
+ip_hash_secret       = "" # HMAC key for the IP fingerprints in admission logs
+
+posthog_api_key = "" # optional: PostHog project token (phc_...); empty = no product events
+# posthog_host = "https://us.i.posthog.com"   # EU cloud: https://eu.i.posthog.com
+
+# Application Insights needs no value here: its connection string is read off
+# azurerm_application_insights.main (insights.tf) and injected as a secret.
+
+# Frontend image tag the arxivisual-web app is created (or replaced) with.
+# Default "latest" is fine once the first 'Deploy frontend' run has built an
+# image (gh workflow run deploy-frontend.yml -f roll=false); pin a gh-<sha>
+# only to bootstrap from a specific build.
+# web_image_tag = "latest"
+
+# Flip to true only after the Porkbun records from `terraform output
+# web_dns_records` resolve publicly (dig). Binds arxivisual.org + www to the
+# frontend app with free managed certificates.
+web_custom_domains_enabled = false
